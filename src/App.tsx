@@ -3,11 +3,13 @@ import Textarea from './components/Textarea/Textarea.tsx';
 import { useState } from 'react';
 import './App.css';
 import CipherControl, { type CipherMode } from './components/CipherControl/CipherControl.tsx';
+import type { CipherType } from './components/CipherSelect/CipherSelect';
 
 export default function App() {
     const [input, setInput] = useState('');
     const [output] = useState('');
     const [mode, setMode] = useState<CipherMode>('encrypt');
+    const [cipher, setCipher] = useState<CipherType>('caesar');
 
     return (
         <>
@@ -25,6 +27,8 @@ export default function App() {
                 <CipherControl
                     mode={mode}
                     onModeChange={setMode}
+                    cipher={cipher}
+                    onCipherChange={setCipher}
                 />
 
                 <Textarea

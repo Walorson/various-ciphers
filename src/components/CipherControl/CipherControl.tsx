@@ -1,3 +1,7 @@
+import CipherSelect, {
+    type CipherType
+} from '../CipherSelect/CipherSelect';
+
 import './CipherControl.css';
 
 export type CipherMode = 'encrypt' | 'decrypt';
@@ -5,14 +9,24 @@ export type CipherMode = 'encrypt' | 'decrypt';
 interface CipherControlProps {
     mode: CipherMode;
     onModeChange: (mode: CipherMode) => void;
+
+    cipher: CipherType;
+    onCipherChange: (cipher: CipherType) => void;
 }
 
 export default function CipherControl({
     mode,
-    onModeChange
+    onModeChange,
+    cipher,
+    onCipherChange
 }: CipherControlProps) {
     return (
         <div className="cipher-control">
+            <CipherSelect
+                value={cipher}
+                onChange={onCipherChange}
+            />
+
             <select
                 className="cipher-mode-select"
                 value={mode}
