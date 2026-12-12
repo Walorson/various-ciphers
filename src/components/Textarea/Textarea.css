@@ -1,0 +1,56 @@
+.textarea-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.textarea-label {
+    color: var(--color-primary);
+    font-size: 0.9rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.textarea-field {
+    width: 100%;
+    min-height: 120px;
+    padding: 15px;
+
+    background-color: var(--color-surface);
+    color: var(--color-primary);
+
+    border: 1px solid var(--color-secondary);
+    border-radius: 4px;
+    outline: none;
+
+    font-family: 'Courier New', monospace;
+    font-size: 1rem;
+    line-height: 1.6;
+
+    caret-color: var(--color-primary);
+    resize: vertical;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.textarea-field:focus {
+    border-color: var(--color-primary);
+
+    box-shadow:
+        0 0 8px #39ff1444,
+        inset 0 0 8px #39ff1411;
+}
+
+.textarea-field::placeholder {
+    color: var(--color-secondary);
+    opacity: 1;
+}
+
+.textarea-field::selection {
+    background-color: var(--color-primary);
+    color: var(--color-background);
+}
