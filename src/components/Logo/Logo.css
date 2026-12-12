@@ -1,0 +1,18 @@
+.logo {
+    font-family: 'DSEG14 Classic', monospace;
+    font-size: clamp(1.2rem, 5vw, 3rem);
+    font-weight: 400;
+    text-transform: uppercase;
+    text-align: center;
+    letter-spacing: 3px;
+    color: #39ff14;
+    user-select: none;
+
+    text-shadow:
+        0 0 5px #39ff14,
+        0 0 15px #39ff1466,
+        0 0 30px #39ff1433;
+
+    margin: 0;
+    padding: 25px 10px;
+}

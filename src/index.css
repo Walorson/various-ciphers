@@ -1,3 +1,14 @@
+:root {
+    --color-primary: #39ff14;
+    --color-secondary: #1a800a;
+    --color-surface: #080f08;
+
+    font-family: 'Courier New', monospace;
+    color: var(--color-primary);
+    /* Background pattern from Toptal Subtle Patterns */
+    background-image: url("assets/micro_carbon.png");
+}
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -5,7 +16,12 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
-    /* Background pattern from Toptal Subtle Patterns */
-    background-image: url("img/micro_carbon.png");
+    min-height: 100vh;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
 }

@@ -1,7 +1,12 @@
-import './App.css'
+import Logo from './components/Logo/Logo';
+import './App.css';
 
-function App() {
-  
+export default function App() {
+    return (
+        <>
+            <header>
+                <Logo />
+            </header>
+        </>
+    );
 }
-
-export default App
