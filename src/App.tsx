@@ -2,10 +2,12 @@ import Logo from './components/Logo/Logo.tsx';
 import Textarea from './components/Textarea/Textarea.tsx';
 import { useState } from 'react';
 import './App.css';
+import CipherControl, { type CipherMode } from './components/CipherControl/CipherControl.tsx';
 
 export default function App() {
     const [input, setInput] = useState('');
     const [output] = useState('');
+    const [mode, setMode] = useState<CipherMode>('encrypt');
 
     return (
         <>
@@ -13,18 +15,25 @@ export default function App() {
                 <Logo />
                 <main className='app-content'>
                     <Textarea
-                      label="Input_text"
-                      value={input}
-                      onChange={setInput}
-                      placeholder="Enter text to encrypt or decrypt..."
-                    />
+                    label="Input"
+                    value={input}
+                    onChange={setInput}
+                    placeholder="Enter text..."
+                    rows={12}
+                />
 
-                    <Textarea
-                      label="Output_text"
-                      value={output}
-                      placeholder="Awaiting operation..."
-                      readOnly
-                    />
+                <CipherControl
+                    mode={mode}
+                    onModeChange={setMode}
+                />
+
+                <Textarea
+                    label="Output"
+                    value={output}
+                    placeholder="Awaiting operation..."
+                    rows={12}
+                    readOnly
+                />
                 </main>
             </header>
         </>
